@@ -1,0 +1,88 @@
+:root{
+	--bg:#f6f9fc;
+	--card:#ffffff;
+	--muted:#6b7280;
+	--primary:#2563eb;
+	--danger:#ef4444;
+	--accent:#06b6d4;
+	--radius:12px;
+	--shadow: 0 6px 18px rgba(15,23,42,0.06);
+}
+
+*{box-sizing:border-box}
+body{
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg,var(--bg), #eef6ff);
+	margin:0;
+	padding:32px;
+	color:#0f172a;
+}
+.app{
+	max-width:980px;
+	margin:0 auto;
+}
+.app h1{
+	font-size:20px;
+	margin:0 0 18px 0;
+	color:var(--primary);
+}
+
+.panel{
+	background:var(--card);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow);
+	padding:18px;
+	margin-bottom:16px;
+}
+
+.upload-form{
+	display:flex;
+	gap:12px;
+	align-items:center;
+	flex-wrap:wrap;
+}
+.upload-form input[type="file"]{
+	border:1px dashed #e6eef8;
+	padding:10px 12px;
+	border-radius:8px;
+	background:linear-gradient(180deg,#fbfdff,#f7fbff);
+}
+.upload-form button{
+	background:var(--primary);
+	color:#fff;
+	border:none;
+	padding:10px 14px;
+	border-radius:10px;
+	cursor:pointer;
+	transition:all .12s ease-in-out;
+}
+.upload-form button:hover{ transform:translateY(-1px); box-shadow: 0 6px 18px rgba(37,99,235,0.12); }
+
+.token-input{ display:flex; gap:8px; align-items:center; margin-top:10px; }
+.token-input input{ padding:8px 10px; border-radius:8px; border:1px solid #e6eef8; min-width:220px; }
+.token-input button{ background:#0ea5a4; color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer }
+
+.file-list ul{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; gap:10px }
+.file-item{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:12px;
+	border-radius:10px;
+	background:linear-gradient(180deg,#ffffff,#fbfdff);
+	border:1px solid rgba(15,23,42,0.04);
+}
+.file-left{ display:flex; align-items:center; gap:12px }
+.file-left a{ font-weight:600; color:var(--primary); text-decoration:none }
+.file-left a:hover{ text-decoration:underline }
+.meta{ color:var(--muted); font-size:13px }
+.file-actions{ display:flex; gap:8px }
+.btn-delete{ background:var(--danger); color:white; border:none; padding:8px 10px; border-radius:8px; cursor:pointer }
+.btn-delete[disabled]{ opacity:.6; cursor:default }
+
+@media (min-width:700px){
+	.file-list ul{ grid-template-columns:1fr 1fr }
+}
+
+.small-note{ color:var(--muted); font-size:13px; margin-top:8px }
+
